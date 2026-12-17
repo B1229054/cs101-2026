@@ -130,13 +130,13 @@ public:
 
             if (checkWin(mark)) {
                 drawBoard();
-                cout << "--> Player " << currentPlayer << " win" << endl;
+                cout << "==> Player " << currentPlayer << " win" << endl;
                 break;
             }
 
             if (isDraw()) {
                 drawBoard();
-                cout << "--> Game draw" << endl;
+                cout << "==> Game draw" << endl;
                 break;
             }
 
