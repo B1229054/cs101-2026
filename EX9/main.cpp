@@ -21,7 +21,6 @@ private:
     void drawBoard() {
         clearScreen();
 
-        // 使用 ANSI 白色背景來畫出實心方塊，避免編碼亂碼
         const string WHITE_BLOCK = "\033[47m \033[0m";
         const string WHITE_LINE  = "\033[47m           \033[0m"; // 11格寬
 
