@@ -21,22 +21,26 @@ private:
     void drawBoard() {
         clearScreen();
 
-        cout << "-- Tic Tac Toe --" << endl;
+        // 使用 ANSI 白色背景來畫出實心方塊，避免編碼亂碼
+        const string WHITE_BLOCK = "\033[47m \033[0m";
+        const string WHITE_LINE  = "\033[47m           \033[0m"; // 11格寬
+
+        cout << "-- Tic Tac Toe -- CSIE@CGU" << endl;
         cout << "Player 1 (X) - Player 2 (O)" << endl << endl;
 
         for (int row = 0; row < 3; ++row) {
-            cout << "   |   |   " << endl;
-
             int index = row * 3;
 
-            cout << " " << board[index]
-                 << " | " << board[index + 1]
-                 << " | " << board[index + 2] << endl;
+            cout << "   " << WHITE_BLOCK << "   " << WHITE_BLOCK << "   " << endl;
 
-            cout << "   |   |   " << endl;
+            cout << " " << board[index] << " " << WHITE_BLOCK
+                 << " " << board[index + 1] << " " << WHITE_BLOCK
+                 << " " << board[index + 2] << " " << endl;
+
+            cout << "   " << WHITE_BLOCK << "   " << WHITE_BLOCK << "   " << endl;
 
             if (row < 2) {
-                cout << "---+---+---" << endl;
+                cout << WHITE_LINE << endl;
             }
         }
 
@@ -130,13 +134,13 @@ public:
 
             if (checkWin(mark)) {
                 drawBoard();
-                cout << "==> Player " << currentPlayer << " win" << endl;
+                cout << "==>Player " << currentPlayer << " win" << endl;
                 break;
             }
 
             if (isDraw()) {
                 drawBoard();
-                cout << "==> Game draw" << endl;
+                cout << "==>Game draw" << endl;
                 break;
             }
 
